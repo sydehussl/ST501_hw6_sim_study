@@ -1,0 +1,61 @@
+---
+title: "ST 501 HW 6 NBP 1"
+format: html
+---
+
+## Generate Random Data:
+```{r}
+n <- 10000
+alpha <- 1
+beta <- 4
+
+uniform <- runif(n = n)
+
+f_inv <- function(x) {alpha * (-log(1-x))^(1/beta)}
+
+sim_x <- f_inv(uniform)
+```
+
+# Part A: Estimated PDF and CDF of X:
+## Estimated PDF of X:
+```{r}
+hist(sim_x, breaks = 100,
+     main = "Estimated PDF of X")
+```
+
+## Estimated CDF of X:
+```{r}
+plot(ecdf(sim_x),
+     main = "Estimated CDF of X")
+```
+
+# Part B: Probability X is between 0.2 and 0.8
+```{r}
+# estimated probability
+mean(sim_x <= 0.8)- mean(sim_x <= 0.2)
+```
+With the actual probability given by:
+```{r}
+actual_prob <- 1-exp(-(0.8/alpha)^beta) - (1 - exp(-(0.2/alpha)^beta))
+
+actual_prob
+```
+Pretty close!
+
+# Part C: Quantiles
+```{r}
+# estimated quantiles
+quantile(sim_x)
+```
+
+With the actual quantiles given by:
+```{r}
+c("Q1" = f_inv(0.25),
+  "M" = f_inv(0.5),
+  "Q3" = f_inv(0.75))
+```
+
+Our quantiles are also close.
+
+
+

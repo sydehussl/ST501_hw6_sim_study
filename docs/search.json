@@ -1,0 +1,30 @@
+[
+  {
+    "objectID": "hw6.html",
+    "href": "hw6.html",
+    "title": "ST 501 HW 6 NBP 1",
+    "section": "",
+    "text": "n &lt;- 10000\nalpha &lt;- 1\nbeta &lt;- 4\n\nuniform &lt;- runif(n = n)\n\nf_inv &lt;- function(x) {alpha * (-log(1-x))^(1/beta)}\n\nsim_x &lt;- f_inv(uniform)"
+  },
+  {
+    "objectID": "hw6.html#generate-random-data",
+    "href": "hw6.html#generate-random-data",
+    "title": "ST 501 HW 6 NBP 1",
+    "section": "",
+    "text": "n &lt;- 10000\nalpha &lt;- 1\nbeta &lt;- 4\n\nuniform &lt;- runif(n = n)\n\nf_inv &lt;- function(x) {alpha * (-log(1-x))^(1/beta)}\n\nsim_x &lt;- f_inv(uniform)"
+  },
+  {
+    "objectID": "hw6.html#estimated-pdf-of-x",
+    "href": "hw6.html#estimated-pdf-of-x",
+    "title": "ST 501 HW 6 NBP 1",
+    "section": "Estimated PDF of X:",
+    "text": "Estimated PDF of X:\n\nhist(sim_x, breaks = 100,\n     main = \"Estimated PDF of X\")"
+  },
+  {
+    "objectID": "hw6.html#estimated-cdf-of-x",
+    "href": "hw6.html#estimated-cdf-of-x",
+    "title": "ST 501 HW 6 NBP 1",
+    "section": "Estimated CDF of X:",
+    "text": "Estimated CDF of X:\n\nplot(ecdf(sim_x),\n     main = \"Estimated CDF of X\")"
+  }
+]
